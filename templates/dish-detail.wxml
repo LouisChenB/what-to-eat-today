@@ -6,6 +6,33 @@
     </view>
     <image class="detail-photo" src="{{dish.photo}}" mode="aspectFill" aria-label="{{dish.name}}的成品照" />
 
+    <view class="ingredients-section">
+      <view class="ingredients-heading">
+        <text class="ingredients-title display">食材</text>
+        <text class="ingredients-servings">约 2 人份</text>
+      </view>
+      <view class="ingredients-table">
+        <view class="ingredient-row ingredient-header">
+          <text>名称</text>
+          <text class="ingredient-value">用量</text>
+          <text class="ingredient-value">参考价</text>
+        </view>
+        <view wx:for="{{ingredients}}" wx:key="name" class="ingredient-row">
+          <view>
+            <text>{{item.name}}</text>
+            <text wx:if="{{item.note}}" class="ingredient-note">（{{item.note}}）</text>
+          </view>
+          <text class="ingredient-value">{{item.grams}} 克</text>
+          <text class="ingredient-value">¥{{item.price}}</text>
+        </view>
+        <view class="ingredient-total">
+          <text>整道菜参考合计</text>
+          <text class="ingredient-total-price">¥{{ingredientTotal}}</text>
+        </view>
+      </view>
+      <text class="ingredients-caption">按本次用量估算，价格因地区和季节而异。</text>
+    </view>
+
     <view class="recipe-section">
       <text class="recipe-title display">做法</text>
       <view wx:if="{{images.length}}" class="recipe-pages">

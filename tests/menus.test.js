@@ -549,6 +549,25 @@ test('全部菜品、详情入口和图片都随包提供', () => {
   assert.equal(recipeCount, 24);
 });
 
+test('每道菜的详情展示克重，参考合计与逐项价格一致', () => {
+  for (const dish of dishes) {
+    const page = mount(`..${dish.detailUrl.split('?')[0]}`);
+    page.onLoad({ id: dish.id });
+    const { ingredients, ingredientTotal } = page.data;
+    assert.ok(ingredients.length > 0, dish.name);
+    assert.equal(new Set(ingredients.map(({ name }) => name)).size, ingredients.length, dish.name);
+
+    let cents = 0;
+    for (const { grams, price } of ingredients) {
+      assert.ok(Number.isInteger(grams) && grams > 0, dish.name);
+      assert.match(price, /^\d+\.\d{2}$/, dish.name);
+      cents += Number(price.replace('.', ''));
+    }
+    assert.ok(cents > 0, dish.name);
+    assert.equal(ingredientTotal, (cents / 100).toFixed(2), dish.name);
+  }
+});
+
 test('有图菜谱按所属分包载入做法图，并能从最后一张打开大图', () => {
   for (const [id, category, slug, total] of [
     ['m3', 'meat', 'stir-fried-beef', 3],
