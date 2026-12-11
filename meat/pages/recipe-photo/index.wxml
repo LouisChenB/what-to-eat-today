@@ -1,5 +1,5 @@
 <import src="../../../templates/recipe-photo.wxml" />
 <view class="recipe-reader">
   <back-bar class="reader-nav" />
-  <template is="recipe-photo" data="{{slides, index, total, imageError}}" />
+  <template is="recipe-photo" data="{{slides, pageIndex: index, total, imageError}}" />
 </view>

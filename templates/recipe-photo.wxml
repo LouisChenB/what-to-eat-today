@@ -9,7 +9,7 @@
       >
         <image
           class="reader-image" src="{{item}}" mode="aspectFit" data-src="{{item}}"
-          binderror="handleImageError" aria-label="第 {{index + 1}} 张做法大图"
+          binderror="handleImageError" aria-label="第 {{pageIndex + 1}} 张做法大图"
         />
       </movable-view>
     </movable-area>
@@ -19,12 +19,12 @@
   <view wx:if="{{total > 1}}" class="reader-tools">
     <view class="reader-pagination">
       <button
-        class="control reader-page-button" disabled="{{index === 0}}"
+          class="control reader-page-button" disabled="{{pageIndex === 0}}"
         bindtap="previousPhoto" hover-class="pressed" aria-label="上一张"
       ><view class="arrow reader-previous" aria-hidden="{{true}}"></view></button>
-      <text class="reader-counter">{{index + 1}} / {{total}}</text>
+        <text class="reader-counter">{{pageIndex + 1}} / {{total}}</text>
       <button
-        class="control reader-page-button" disabled="{{index + 1 === total}}"
+          class="control reader-page-button" disabled="{{pageIndex + 1 === total}}"
         bindtap="nextPhoto" hover-class="pressed" aria-label="下一张"
       ><view class="arrow" aria-hidden="{{true}}"></view></button>
     </view>

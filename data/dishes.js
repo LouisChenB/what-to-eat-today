@@ -18,6 +18,7 @@ const dishes = [
   ['m11', 'meat', 'pepper-shrimp-paste', '青椒虾滑'],
   ['m12', 'meat', 'pepper-eggs-sausage', '青椒鸡蛋炒腊肠'],
   ['m13', 'meat', 'moo-shu-pork', '木须肉'],
+  ['m14', 'meat', 'kung-pao-chicken', '宫保鸡丁'],
   ['v1', 'vegetables', 'oyster-lettuce', '蚝油生菜'],
   ['v2', 'vegetables', 'green-pepper-eggs', '青椒炒蛋'],
   ['v3', 'vegetables', 'onion-eggs', '洋葱炒鸡蛋'],

@@ -9,6 +9,7 @@ const recipes = {
   m11: ['pepper-shrimp-paste'],
   m12: ['pepper-eggs-sausage-1', 'pepper-eggs-sausage-2'],
   m13: ['moo-shu-pork'],
+  m14: ['kung-pao-chicken-1', 'kung-pao-chicken-2'],
   v1: ['oyster-lettuce'],
   v3: ['onion-eggs'],
   v4: ['tomato-eggs-1', 'tomato-eggs-2'],
